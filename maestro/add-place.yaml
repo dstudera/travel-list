@@ -1,0 +1,16 @@
+# Exercise 2, starting point: add a place and check that it shows up.
+appId: at.ustp.places
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "add-entry"
+- tapOn:
+    id: "title-input"
+- inputText: "Donau Walk"
+- hideKeyboard
+- tapOn:
+    id: "save-entry"
+- assertVisible: "Donau Walk"
+# TODO: extend this flow so it catches the bug from the bug report:
+# "I add a place, it shows up in my list. After I reopen the app it's gone."

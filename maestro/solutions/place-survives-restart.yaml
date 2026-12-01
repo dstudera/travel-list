@@ -1,0 +1,17 @@
+# Fails on the buggy build, passes on the fixed build.
+appId: at.ustp.places
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "add-entry"
+- tapOn:
+    id: "title-input"
+- inputText: "Donau Walk"
+- hideKeyboard
+- tapOn:
+    id: "save-entry"
+- assertVisible: "Donau Walk"
+- stopApp
+- launchApp          # no clearState: keep the stored data
+- assertVisible: "Donau Walk"

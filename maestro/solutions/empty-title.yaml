@@ -1,0 +1,15 @@
+# Bonus: validation
+appId: at.ustp.places
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "add-entry"
+- tapOn:
+    id: "save-entry"
+- assertVisible:
+    id: "title-error"
+- tapOn:
+    id: "cancel"
+- assertVisible:
+    id: "empty-state"

@@ -1,0 +1,15 @@
+# Used for the performance demo (Flashlight runs this flow repeatedly).
+# Pass MODE=scrollview or MODE=flatlist: maestro test -e MODE=flatlist maestro/explore-scroll.yaml
+appId: at.ustp.places
+---
+- launchApp
+- tapOn:
+    id: "tab-explore"
+- tapOn:
+    id: "mode-${MODE}"
+- repeat:
+    times: 4
+    commands:
+      - swipe:
+          direction: UP
+          duration: 400
