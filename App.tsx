@@ -192,7 +192,7 @@ function PlaceForm({ onSave, onCancel }: { onSave: (p: Place) => void; onCancel:
 }
 
 // ---------- Performance demo ----------
-const EXPLORE_ITEMS = Array.from({ length: 600 }, (_, i) => ({
+const EXPLORE_ITEMS = Array.from({ length: 400 }, (_, i) => ({
   id: `${i}`,
   title: `Place ${i + 1}`,
   category: CATEGORIES[i % 4],
@@ -217,8 +217,8 @@ function ExploreRow({ item }: { item: (typeof EXPLORE_ITEMS)[number] }) {
           {item.category} · ★ {item.rating.toFixed(1)} · score {score}
         </Text>
         <View style={s.dots}>
-          {Array.from({ length: 12 }, (_, i) => (
-            <View key={i} style={[s.dot, i < score / 9 && s.dotOn]} />
+          {Array.from({ length: 8 }, (_, i) => (
+            <View key={i} style={[s.dot, i < score / 13 && s.dotOn]} />
           ))}
         </View>
       </View>

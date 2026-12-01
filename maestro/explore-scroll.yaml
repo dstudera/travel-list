@@ -13,3 +13,4 @@ appId: at.ustp.places
       - swipe:
           direction: UP
           duration: 400
+          waitToSettleTimeoutMs: 1000

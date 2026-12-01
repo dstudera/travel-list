@@ -28,7 +28,7 @@ Solutions are in `maestro/solutions/` – no peeking.
 
 ## Performance demo
 
-The **Explore** tab shows the same 600 rows twice: "Simple list" (ScrollView, renders everything) and "Optimized list" (FlatList).
+The **Explore** tab shows the same 400 rows twice: "Simple list" (ScrollView, renders everything) and "Optimized list" (FlatList).
 `maestro/explore-scroll.yaml` scrolls through one of them (`-e MODE=scrollview` or `-e MODE=flatlist`), e.g. with Flashlight:
 
 ```
