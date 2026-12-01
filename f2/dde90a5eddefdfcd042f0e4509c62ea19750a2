@@ -1,0 +1,19 @@
+App.tsx
+  s_2ba2aa24fb9982::t_a7f438960d9a96 36-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f2dde90a5eddefdfcd042f0e4509c62ea19750a2",
+  "prompts": {},
+  "sessions": {
+    "s_2ba2aa24fb9982": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f1817db-4b7e-4a54-b1b1-c2e97ebd7976",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Daniel Studera <daniel.studera@gmail.com>"
+    }
+  }
+}
