@@ -1,0 +1,19 @@
+maestro/solutions/recorded-export-example.yaml
+  s_2ba2aa24fb9982::t_474e4bd8fcd7d4 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e779f32c6a3e3e6018e41d67215805f6754ecb6f",
+  "prompts": {},
+  "sessions": {
+    "s_2ba2aa24fb9982": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f1817db-4b7e-4a54-b1b1-c2e97ebd7976",
+        "model": "unknown"
+      },
+      "human_author": "Daniel Studera <daniel.studera@gmail.com>"
+    }
+  }
+}
