@@ -1,0 +1,25 @@
+.gitattributes
+  s_2ba2aa24fb9982::t_0c85f4635cbeab 1-2
+App.tsx
+  s_2ba2aa24fb9982::t_00ff31079c5ada 195,220-221
+README.md
+  s_2ba2aa24fb9982::t_879d40b7523f58 31
+maestro/explore-scroll.yaml
+  s_2ba2aa24fb9982::t_c11c2b85e737fc 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "55a8c252e2e0359638d1ef4708678250ccd273fe",
+  "prompts": {},
+  "sessions": {
+    "s_2ba2aa24fb9982": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f1817db-4b7e-4a54-b1b1-c2e97ebd7976",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Daniel Studera <daniel.studera@gmail.com>"
+    }
+  }
+}
