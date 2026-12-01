@@ -1,5 +1,5 @@
 # Bonus: validation
-appId: at.ustp.places
+appId: app.wanderlist
 ---
 - launchApp:
     clearState: true

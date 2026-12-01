@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "Places",
-    "slug": "when-agents-demo",
+    "name": "Wanderlist",
+    "slug": "wanderlist",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "at.ustp.places"
+      "bundleIdentifier": "app.wanderlist"
     },
     "android": {
-      "package": "at.ustp.places",
+      "package": "app.wanderlist",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -19,6 +19,9 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
-    }
+    },
+    "plugins": [
+      "expo-font"
+    ]
   }
 }

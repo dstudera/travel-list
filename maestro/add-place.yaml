@@ -1,5 +1,5 @@
 # Exercise 2, starting point: add a place and check that it shows up.
-appId: at.ustp.places
+appId: app.wanderlist
 ---
 - launchApp:
     clearState: true

@@ -1,5 +1,5 @@
 # Fails on the buggy build, passes on the fixed build.
-appId: at.ustp.places
+appId: app.wanderlist
 ---
 - launchApp:
     clearState: true

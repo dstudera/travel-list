@@ -1,25 +1,25 @@
-# Places – demo app for "When Agents Use Your App"
+# Wanderlist – demo app for "When Agents Use Your App"
 
 A tiny Expo / React Native app for the workshop. You get two Android builds:
 
 | File | What it is |
 |---|---|
-| `places-buggy.apk` | The app as shipped. Has a bug (see the bug report in the workshop). |
-| `places-fixed.apk` | Same app with the bug fixed. |
+| `wanderlist-buggy.apk` | The app as shipped. Has a bug (see the bug report in the workshop). |
+| `wanderlist-fixed.apk` | Same app with the bug fixed. |
 
-Mac users can also use the iOS simulator build (`Places-buggy.app.zip` / `Places-fixed.app.zip`): unzip, then drag the `.app` onto a running simulator.
+Mac users can also use the iOS simulator build (`Wanderlist-buggy.app.zip` / `Wanderlist-fixed.app.zip`): unzip, then drag the `.app` onto a running simulator.
 
 ## Setup
 
 1. **Android emulator or Android phone.** Android Studio → Device Manager → create and start any phone.
    Check with `adb devices`.
-2. **Install the app:** `adb install -r places-buggy.apk`
+2. **Install the app:** `adb install -r wanderlist-buggy.apk`
 3. **Maestro:** https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli – check with `maestro --version`.
 4. **Agent Device** (lets your coding agent use the phone): https://github.com/callstack/agent-device – install the CLI and add its skill/MCP to your agent (Claude Code, Codex, Gemini, OpenCode…). Check with `agent-device devices`.
 
 ## Exercises
 
-- **Hands-on 1:** give your agent the bug report and let it reproduce the bug on `places-buggy.apk`.
+- **Hands-on 1:** give your agent the bug report and let it reproduce the bug on `wanderlist-buggy.apk`.
 - **Hands-on 2:** extend `maestro/add-place.yaml` so it fails on the buggy build and passes on the fixed one.
   Run it with `maestro test maestro/add-place.yaml`. Use `maestro studio` to find test IDs.
 - **Hands-on 3:** let your agent write the test (or record an Agent Device session and export it to Maestro YAML). Check that it fails on the buggy build.
@@ -28,11 +28,11 @@ Solutions are in `maestro/solutions/` – no peeking.
 
 ## Performance demo
 
-The **Explore** tab shows the same 400 rows twice: "Simple list" (ScrollView, renders everything) and "Optimized list" (FlatList).
+The **Explore** tab shows the same 400 spots twice: "Simple list" (ScrollView, renders everything) and "Optimized list" (FlatList).
 `maestro/explore-scroll.yaml` scrolls through one of them (`-e MODE=scrollview` or `-e MODE=flatlist`), e.g. with Flashlight:
 
 ```
-flashlight test --bundleId at.ustp.places --testCommand "maestro test -e MODE=scrollview maestro/explore-scroll.yaml" --iterationCount 5
+flashlight test --bundleId app.wanderlist --testCommand "maestro test -e MODE=scrollview maestro/explore-scroll.yaml" --iterationCount 5
 ```
 
 ## Building yourself
