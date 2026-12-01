@@ -1,0 +1,15 @@
+appId: app.wanderlist
+---
+- launchApp:
+    appId: app.wanderlist
+- tapOn:
+    id: add-entry
+- tapOn:
+    id: title-input
+- inputText: Donau Walk
+- tapOn:
+    id: save-entry
+- extendedWaitUntil:
+    visible:
+      text: Donau Walk
+    timeout: 5000
