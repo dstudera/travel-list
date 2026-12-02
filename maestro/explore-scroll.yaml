@@ -1,4 +1,4 @@
-# Used for the performance demo (Flashlight runs this flow repeatedly).
+# Performance demo: the same scroll every time, so two runs can be compared.
 # Pass MODE=scrollview or MODE=flatlist: maestro test -e MODE=flatlist maestro/explore-scroll.yaml
 appId: app.travellist
 ---
