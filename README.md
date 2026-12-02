@@ -7,7 +7,7 @@ A tiny Expo / React Native app for the workshop. You get two Android builds:
 | `travellist-buggy.apk` | The app as shipped. Has a bug (see the bug report in the workshop). |
 | `travellist-fixed.apk` | Same app with the bug fixed. |
 
-Mac users can also use the iOS simulator build (`TravelList-buggy.app.zip` / `TravelList-fixed.app.zip`): unzip, then drag the `.app` onto a running simulator.
+Mac users can also use the iOS simulator build (`TravelList-buggy.app.zip` / `TravelList-fixed.app.zip`): unzip, then `xcrun simctl install booted TravelList-main.app` (fixed build: `TravelList-solution.app`).
 
 ## Setup
 
@@ -19,9 +19,12 @@ Mac users can also use the iOS simulator build (`TravelList-buggy.app.zip` / `Tr
 
 ## Exercises
 
+All prompts and commands to copy: **[WORKSHOP.md](WORKSHOP.md)**
+
+
 - **Hands-on 1:** give your agent the bug report and let it reproduce the bug on `travellist-buggy.apk`.
 - **Hands-on 2:** extend `maestro/add-place.yaml` so it fails on the buggy build and passes on the fixed one.
-  Run it with `maestro test maestro/add-place.yaml`. Use `maestro studio` to find test IDs.
+  Run it with `maestro test maestro/add-place.yaml`. Test IDs are listed in WORKSHOP.md (or run `maestro hierarchy`).
 - **Hands-on 3:** let your agent write the test (or record an Agent Device session and export it to Maestro YAML). Check that it fails on the buggy build.
 
 Solutions are in `maestro/solutions/` – no peeking.
