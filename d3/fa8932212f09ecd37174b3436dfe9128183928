@@ -1,0 +1,21 @@
+WORKSHOP.md
+  s_2ba2aa24fb9982::t_46c7d98be55b4b 1-96
+README.md
+  s_2ba2aa24fb9982::t_046d53d1d65b0e 10,22-24,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d3fa8932212f09ecd37174b3436dfe9128183928",
+  "prompts": {},
+  "sessions": {
+    "s_2ba2aa24fb9982": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f1817db-4b7e-4a54-b1b1-c2e97ebd7976",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Daniel Studera <daniel.studera@gmail.com>"
+    }
+  }
+}
