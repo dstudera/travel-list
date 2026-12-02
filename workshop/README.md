@@ -1,4 +1,6 @@
-# Workshop – everything to copy and paste
+# Workshop – exercises and prompts
+
+Short command reference: [commands.md](commands.md)
 
 ## Setup
 
