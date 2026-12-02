@@ -34,7 +34,7 @@ Android package and iOS bundle id: `app.travellist`. The iOS builds run on the s
 All prompts and commands are in [workshop/README.md](workshop/README.md).
 
 - **Hands-on 1:** give your agent the bug report and let it reproduce the bug on the buggy build.
-- **Hands-on 2:** extend `maestro/add-place.yaml` so it fails on the buggy build and passes on the fixed one. Run it with `maestro test maestro/add-place.yaml`.
+- **Hands-on 2:** three Maestro tasks, get as far as you can: (1) extend `maestro/add-place.yaml` so it fails on the buggy build and passes on the fixed one, (2) a test for an empty title, (3) a test for deleting a place.
 - **Hands-on 3:** let your agent write the test (or record an Agent Device session and export it to Maestro YAML). Check that it fails on the buggy build.
 
 Solutions are in `maestro/solutions/` – no peeking.

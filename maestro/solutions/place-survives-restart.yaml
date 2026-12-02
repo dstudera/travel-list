@@ -1,4 +1,4 @@
-# Fails on the buggy build, passes on the fixed build.
+# Task 1: fails on the buggy build, passes on the fixed build.
 appId: app.travellist
 ---
 - launchApp:

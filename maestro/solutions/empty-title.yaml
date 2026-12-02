@@ -1,4 +1,4 @@
-# Bonus: validation
+# Task 2: saving without a title shows an error.
 appId: app.travellist
 ---
 - launchApp:

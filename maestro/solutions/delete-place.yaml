@@ -1,0 +1,19 @@
+# Task 3: add a place, delete it, check that it is gone.
+appId: app.travellist
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "add-entry"
+- tapOn:
+    id: "title-input"
+- inputText: "Colosseum"
+- hideKeyboard
+- tapOn:
+    id: "save-entry"
+- assertVisible: "Colosseum"
+- tapOn:
+    id: "delete-Colosseum"
+- assertNotVisible: "Colosseum"
+- assertVisible:
+    id: "empty-state"

@@ -47,7 +47,11 @@ Write down: which agent and model, how long it took, did it really close and reo
 
 ## Hands-on 2 – turn the bug into a Maestro test
 
-Start from `maestro/add-place.yaml`. Extend it so it **fails on the buggy build** and **passes on the fixed build**.
+Three tasks. Work through them in order and get as far as you can.
+
+1. **Catch the bug.** Start from `maestro/add-place.yaml` (it passes on both builds). Extend it so it **fails on the buggy build** and **passes on the fixed build**.
+2. **Empty title.** New flow: tap Save without a title. The error message (`title-error`) must show up.
+3. **Delete a place.** New flow: add a place, delete it, check that it is gone.
 
 ```
 maestro test maestro/add-place.yaml
@@ -69,8 +73,6 @@ Switch builds (iOS simulator):
 xcrun simctl install booted TravelList-main.app       # buggy
 xcrun simctl install booted TravelList-solution.app   # fixed
 ```
-
-Done early? Write a test for an empty title (error message) and one for deleting a place.
 
 If something goes wrong:
 
