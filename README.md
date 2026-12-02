@@ -41,14 +41,15 @@ Solutions are in `maestro/solutions/` – no peeking.
 
 ## Performance demo
 
-The **Explore** tab shows the same 400 spots twice: "Simple list" (ScrollView, renders everything) and "Optimized list" (FlatList).
-`maestro/explore-scroll.yaml` scrolls through one of them (`-e MODE=scrollview` or `-e MODE=flatlist`), e.g. with Flashlight:
+The **Explore** tab shows the same 400 spots twice: "Simple list" (ScrollView, renders everything at once) and "Optimized list" (FlatList, renders only what is visible).
+
+Let your agent compare them, e.g.:
 
 ```
-flashlight test --bundleId app.travellist --testCommand "maestro test -e MODE=scrollview maestro/explore-scroll.yaml" --iterationCount 5
+In Travel List (app.travellist) open the Explore tab. Scroll through "Simple list", then "Optimized list", measure each with agent-device perf frames, compare the numbers and explain the difference by looking at App.tsx.
 ```
 
-Flashlight measures Android only.
+`maestro/explore-scroll.yaml` does the same scroll with Maestro (`-e MODE=scrollview` or `-e MODE=flatlist`).
 
 ## Building yourself
 
