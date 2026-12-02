@@ -1,30 +1,40 @@
 # Travel List – demo app for "When Agents Use Your App"
 
-A tiny Expo / React Native app for the workshop. You get two Android builds:
+A tiny Expo / React Native app for the workshop. It has an intentional bug (see the bug report in the exercises) and a fixed version.
 
-| File | What it is |
-|---|---|
-| `travellist-buggy.apk` | The app as shipped. Has a bug (see the bug report in the workshop). |
-| `travellist-fixed.apk` | Same app with the bug fixed. |
+**Workshop material: [workshop/](workshop/)** – [exercises and prompts](workshop/README.md) · [command reference for Agent Device and Maestro](workshop/commands.md)
 
-Mac users can also use the iOS simulator build (`TravelList-buggy.app.zip` / `TravelList-fixed.app.zip`): unzip, then `xcrun simctl install booted TravelList-main.app` (fixed build: `TravelList-solution.app`).
+## Builds
+
+Download them from the release page: https://github.com/dstudera/travel-list/releases/tag/workshop
+
+| | Buggy (as shipped) | Fixed |
+|---|---|---|
+| Android (emulator or phone) | `travellist-buggy.apk` | `travellist-fixed.apk` |
+| iOS simulator (Mac) | `TravelList-buggy.app.zip` → `TravelList-main.app` | `TravelList-fixed.app.zip` → `TravelList-solution.app` |
+
+Android package and iOS bundle id: `app.travellist`. The iOS builds run on the simulator only, not on a real iPhone.
 
 ## Setup
 
-1. **Android emulator or Android phone.** Android Studio → Device Manager → create and start any phone.
-   Check with `adb devices`.
-2. **Install the app:** `adb install -r travellist-buggy.apk`
-3. **Maestro:** https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli – check with `maestro --version`.
-4. **Agent Device** (lets your coding agent use the phone): https://github.com/callstack/agent-device – install the CLI and add its skill/MCP to your agent (Claude Code, Codex, Gemini, OpenCode…). Check with `agent-device devices`.
+1. **A device.** Android: Android Studio → Device Manager → start a phone emulator (check: `adb devices`). Mac: Xcode → start an iOS simulator (check: `xcrun simctl list devices booted`). One is enough.
+2. **Install the buggy build.**
+   - Android: `adb install -r travellist-buggy.apk`
+   - iOS: `unzip TravelList-buggy.app.zip`, then `xcrun simctl install booted TravelList-main.app`
+3. **Maestro** (needs Java 17+): https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli – check: `maestro --version`
+4. **Agent Device** (lets your coding agent use the device):
+   ```
+   npm i -g agent-device@latest
+   npx skills add callstack/agent-device
+   agent-device devices
+   ```
 
 ## Exercises
 
-All prompts and commands to copy: **[WORKSHOP.md](WORKSHOP.md)**
+All prompts and commands are in [workshop/README.md](workshop/README.md).
 
-
-- **Hands-on 1:** give your agent the bug report and let it reproduce the bug on `travellist-buggy.apk`.
-- **Hands-on 2:** extend `maestro/add-place.yaml` so it fails on the buggy build and passes on the fixed one.
-  Run it with `maestro test maestro/add-place.yaml`. Test IDs are listed in WORKSHOP.md (or run `maestro hierarchy`).
+- **Hands-on 1:** give your agent the bug report and let it reproduce the bug on the buggy build.
+- **Hands-on 2:** extend `maestro/add-place.yaml` so it fails on the buggy build and passes on the fixed one. Run it with `maestro test maestro/add-place.yaml`.
 - **Hands-on 3:** let your agent write the test (or record an Agent Device session and export it to Maestro YAML). Check that it fails on the buggy build.
 
 Solutions are in `maestro/solutions/` – no peeking.
@@ -37,6 +47,8 @@ The **Explore** tab shows the same 400 spots twice: "Simple list" (ScrollView, r
 ```
 flashlight test --bundleId app.travellist --testCommand "maestro test -e MODE=scrollview maestro/explore-scroll.yaml" --iterationCount 5
 ```
+
+Flashlight measures Android only.
 
 ## Building yourself
 
