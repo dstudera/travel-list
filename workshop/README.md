@@ -83,18 +83,12 @@ If something goes wrong:
 
 ## Hands-on 3 – let the agent write the test
 
-**A – ask for the flow:**
+Give your agent this prompt:
 
 ```
-Write a Maestro flow (YAML) for the Travel List app (appId app.travellist) that catches this bug: "I add a place and it shows up in my list. When I open the app again later, it's gone." Use the test IDs from the app (add-entry, title-input, save-entry). The flow must fail on the buggy build. Run it with maestro and show me the result.
+Write a Maestro flow (YAML) for the Travel List app (appId app.travellist) that catches this bug: "I add a place and it shows up in my list. When I open the app again later, it's gone." Use the test IDs from the app (add-entry, title-input, save-entry). The flow must fail on the buggy build. Run it with maestro and show me the result. Don't look at maestro/solutions/ or the app's source code – work only from the bug report and the running app.
 ```
 
-**B – record with Agent Device and export to Maestro:**
-
-```
-Use agent-device to add a place called "Donau Walk" in the Travel List app (app.travellist) and record the session with --save-script repro.ad. Then export the recording to Maestro with "agent-device replay export repro.ad --out maestro/recorded.yaml" and run it with maestro.
-```
-
-Then for both: install the buggy build and run the flow again. **Does it fail?** If not, the test doesn't catch the bug yet.
+Then install the **buggy** build and run the agent's flow yourself. **Does it fail?** If it passes, the test doesn't catch the bug – find out why (no restart? `clearState` on the second launch?).
 
 Solutions are in `maestro/solutions/` – no peeking.
