@@ -1,5 +1,5 @@
 # Fails on the buggy build, passes on the fixed build.
-appId: app.wanderlist
+appId: app.travellist
 ---
 - launchApp:
     clearState: true

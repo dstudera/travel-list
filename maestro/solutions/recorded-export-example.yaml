@@ -1,7 +1,7 @@
-appId: app.wanderlist
+appId: app.travellist
 ---
 - launchApp:
-    appId: app.wanderlist
+    appId: app.travellist
 - tapOn:
     id: add-entry
 - tapOn:

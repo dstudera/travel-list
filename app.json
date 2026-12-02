@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "Wanderlist",
-    "slug": "wanderlist",
+    "name": "Travel List",
+    "slug": "travel-list",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "app.wanderlist"
+      "bundleIdentifier": "app.travellist"
     },
     "android": {
-      "package": "app.wanderlist",
+      "package": "app.travellist",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",

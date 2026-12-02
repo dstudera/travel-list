@@ -62,7 +62,7 @@ export default function App() {
         <View style={s.flex}>
           <View style={s.header}>
             <View>
-              <Text style={s.h1} accessibilityRole="header">Wanderlist</Text>
+              <Text style={s.h1} accessibilityRole="header">Travel List</Text>
               <Text style={s.subtitle}>
                 {places.length === 0 ? 'Places you want to visit' : `${places.length} ${places.length === 1 ? 'place' : 'places'} to go`}
               </Text>

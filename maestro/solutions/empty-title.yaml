@@ -1,5 +1,5 @@
 # Bonus: validation
-appId: app.wanderlist
+appId: app.travellist
 ---
 - launchApp:
     clearState: true
