@@ -30,8 +30,9 @@ export default function App() {
   const persist = (next: Place[]) => AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
 
   const addPlace = (place: Place) => {
-    setPlaces((prev) => [place, ...prev]);
-    persist(places);
+    const next = [place, ...places];
+    setPlaces(next);
+    // persist(next);
     setScreen('list');
   };
 
