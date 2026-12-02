@@ -1,0 +1,21 @@
+README.md
+  s_2ba2aa24fb9982::t_b15cd9e7e30707 44-46,49,52
+maestro/explore-scroll.yaml
+  s_2ba2aa24fb9982::t_8f4c6028ac13fa 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "48a4bf57f9ac4da60594ad89b4c6a3d412dacdc6",
+  "prompts": {},
+  "sessions": {
+    "s_2ba2aa24fb9982": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f1817db-4b7e-4a54-b1b1-c2e97ebd7976",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Daniel Studera <daniel.studera@gmail.com>"
+    }
+  }
+}
