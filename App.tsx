@@ -1,16 +1,18 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useMemo, useState } from 'react';
+import { ComponentProps, useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 type Category = 'Food' | 'Nature' | 'City' | 'Culture';
+type IconName = ComponentProps<typeof Ionicons>['name'];
 type Place = { id: string; title: string; note: string; category: Category; createdAt: number };
 type Screen = 'list' | 'form' | 'explore';
 
 const STORAGE_KEY = 'places.v1';
 const CATEGORIES: Category[] = ['Food', 'Nature', 'City', 'Culture'];
-const EMOJI: Record<Category, string> = { Food: '🍜', Nature: '🌲', City: '🏙️', Culture: '🎭' };
+const ICON: Record<Category, IconName> = { Food: 'restaurant', Nature: 'leaf', City: 'business', Culture: 'color-palette' };
+const ICON_COLOR: Record<Category, string> = { Food: '#C2410C', Nature: '#15803D', City: '#1D4ED8', Culture: '#BE185D' };
 const TINT: Record<Category, string> = { Food: '#FFE8D6', Nature: '#DDF3E4', City: '#E3E9FF', Culture: '#F8E1EE' };
 
 export default function App() {
@@ -77,7 +79,7 @@ export default function App() {
 
           {loaded && sorted.length === 0 ? (
             <View style={s.emptyWrap}>
-              <Text style={s.emptyEmoji}>🗺️</Text>
+              <Ionicons name="map-outline" size={56} color="#8E8E93" />
               <Text style={s.emptyTitle}>No places yet</Text>
               <Text style={s.emptyText} testID="empty-state">
                 Add the first spot you want to visit.
@@ -93,7 +95,7 @@ export default function App() {
               renderItem={({ item }) => (
                 <View style={s.card} testID={`place-${item.title}`}>
                   <View style={[s.badge, { backgroundColor: TINT[item.category] }]}>
-                    <Text style={s.badgeEmoji}>{EMOJI[item.category]}</Text>
+                    <Ionicons name={ICON[item.category]} size={22} color={ICON_COLOR[item.category]} />
                   </View>
                   <View style={s.flex}>
                     <Text style={s.rowTitle}>{item.title}</Text>
@@ -225,9 +227,8 @@ function PlaceForm({ onSave, onCancel }: { onSave: (p: Place) => void; onCancel:
               onPress={() => setCategory(c)}
               style={[s.chip, c === category && s.chipActive]}
             >
-              <Text style={[s.chipText, c === category && s.chipTextActive]}>
-                {EMOJI[c]}  {c}
-              </Text>
+              <Ionicons name={ICON[c]} size={16} color={c === category ? '#fff' : ICON_COLOR[c]} />
+              <Text style={[s.chipText, c === category && s.chipTextActive]}>{c}</Text>
             </Pressable>
           ))}
         </View>
@@ -266,7 +267,7 @@ function ExploreRow({ item }: { item: (typeof EXPLORE_ITEMS)[number] }) {
   return (
     <View style={s.exRow}>
       <View style={[s.badge, { backgroundColor: TINT[item.category] }]}>
-        <Text style={s.badgeEmoji}>{EMOJI[item.category]}</Text>
+        <Ionicons name={ICON[item.category]} size={22} color={ICON_COLOR[item.category]} />
       </View>
       <View style={s.flex}>
         <Text style={s.rowTitle}>{item.title}</Text>
@@ -348,14 +349,12 @@ const s = StyleSheet.create({
   },
 
   emptyWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 40, paddingBottom: 60 },
-  emptyEmoji: { fontSize: 56 },
   emptyTitle: { fontSize: 22, fontWeight: '700', color: '#1D1D1F', marginTop: 12 },
   emptyText: { fontSize: 16, color: '#6E6E73', marginTop: 6, textAlign: 'center' },
 
   listPad: { paddingHorizontal: 16, paddingBottom: 16 },
   card: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: '#fff', borderRadius: 16, padding: 14 },
   badge: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  badgeEmoji: { fontSize: 22 },
   rowTitle: { fontSize: 17, fontWeight: '600', color: '#1D1D1F' },
   rowMeta: { fontSize: 14, color: '#6E6E73', marginTop: 2 },
   deleteBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF1F2' },
@@ -388,7 +387,7 @@ const s = StyleSheet.create({
   input: { paddingHorizontal: 14, paddingVertical: 14, fontSize: 17, color: '#1D1D1F' },
   error: { marginTop: 6, color: '#D70015', fontSize: 14 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 20, backgroundColor: '#fff' },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 20, backgroundColor: '#fff' },
   chipActive: { backgroundColor: '#1D1D1F' },
   chipText: { fontSize: 15, color: '#1D1D1F' },
   chipTextActive: { color: '#fff', fontWeight: '600' },
