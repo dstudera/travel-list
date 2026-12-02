@@ -1,0 +1,27 @@
+README.md
+  s_2ba2aa24fb9982::t_56f3a6668dbb55 37
+maestro/solutions/delete-place.yaml
+  s_2ba2aa24fb9982::t_6284c9bea79207 1-19
+maestro/solutions/empty-title.yaml
+  s_2ba2aa24fb9982::t_a7b87aa0c0d4e0 1
+maestro/solutions/place-survives-restart.yaml
+  s_2ba2aa24fb9982::t_cd98c2efe3137d 1
+workshop/README.md
+  s_2ba2aa24fb9982::t_429838948200a6 50-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "59e070cb3b2cb5b315f81c6e76a7e751c77cf2cc",
+  "prompts": {},
+  "sessions": {
+    "s_2ba2aa24fb9982": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f1817db-4b7e-4a54-b1b1-c2e97ebd7976",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Daniel Studera <daniel.studera@gmail.com>"
+    }
+  }
+}
