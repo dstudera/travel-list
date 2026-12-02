@@ -49,6 +49,8 @@ Let your agent compare them, e.g.:
 In Travel List (app.travellist) open the Explore tab. Scroll through "Simple list", then "Optimized list", measure each with agent-device perf frames, compare the numbers and explain the difference by looking at App.tsx.
 ```
 
+Frame health on iOS needs a real, connected iPhone (the simulator reports "unavailable"); on Android try an emulator or phone.
+
 `maestro/explore-scroll.yaml` does the same scroll with Maestro (`-e MODE=scrollview` or `-e MODE=flatlist`).
 
 ## Building yourself
